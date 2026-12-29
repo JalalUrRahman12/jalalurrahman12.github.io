@@ -120,8 +120,12 @@ with sync_playwright() as pw:
     page.keyboard.press("Escape")
     page.get_by_text("Analyze",exact=True).first.click()
     page.get_by_text("Sample bug report",exact=True).wait_for()
-    page.get_by_text("Show 3 smaller builds").click()
-    assert page.locator(".project-row").count()==8
+    expand = page.locator("#work button[aria-expanded]").filter(has_text="more project")
+    if expand.count():
+        remaining = int(expand.inner_text().split()[1])
+        before = page.locator(".project-row").count()
+        expand.click()
+        assert page.locator(".project-row").count() == before + remaining
     page.get_by_role("button",name="C++",exact=True).click()
     assert "Snake and Ladder" in page.locator(".connections").inner_text()
     page.get_by_text("Coursework",exact=True).click()

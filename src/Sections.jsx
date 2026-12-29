@@ -37,7 +37,17 @@ import {
 import { Reel, Showcase } from './Showcase'
 import { person, nav, projects, papers, researchStatus, stages, skills } from './data'
 const Labs = lazy(() => import('./Labs'))
-const icons = [ScanEye, Users, Mic, Code2, AudioLines, Database, Cpu, Gamepad2, Dice5]
+const icons = new Map([
+  ['webspector', ScanEye],
+  ['devfolio', Users],
+  ['jarvis', Mic],
+  ['compiler', Code2],
+  ['harmonic', AudioLines],
+  ['tourism', Database],
+  ['scheduler', Cpu],
+  ['ttt', Gamepad2],
+  ['snake', Dice5],
+])
 const labs = { compiler: 'Tiny compiler', scheduler: 'CPU scheduler', ttt: 'Tic Tac Toe' }
 const byId = (id) => projects.find((p) => p.id === id)
 
@@ -161,6 +171,8 @@ function Pipeline() {
 }
 function Work({ open }) {
   const [more, setMore] = useState(false)
+  const initialCount = 6
+  const remaining = projects.length - initialCount
   return (
     <section id="work" className="wrap block-section">
       <Label n="01">Portfolio</Label>
@@ -180,12 +192,12 @@ function Work({ open }) {
         <Pipeline />
       </Reveal>
       <h3 className="index-title">Project index</h3>
-      {projects.slice(1, more ? undefined : 6).map((p, i) => {
-        const Icon = icons[i + 1]
+      {projects.slice(1, more ? undefined : initialCount).map((p, i) => {
+        const Icon = icons.get(p.id) ?? Code2
         return (
           <Reveal key={p.id}>
             <button className="project-row" onClick={() => open(p.id)}>
-              <span className="mono">0{i + 2}</span>
+              <span className="mono">{String(i + 2).padStart(2, '0')}</span>
               <Icon />
               <strong>{p.title}</strong>
               <span>{p.area}</span>
@@ -195,10 +207,12 @@ function Work({ open }) {
           </Reveal>
         )
       })}
-      <button className="text-action mt-6" aria-expanded={more} onClick={() => setMore(!more)}>
-        {more ? 'Show fewer projects' : 'Show 3 smaller builds'}
-        <ChevronDown style={{ rotate: more ? '180deg' : '0deg' }} />
-      </button>
+      {remaining > 0 && (
+        <button className="text-action mt-6" aria-expanded={more} onClick={() => setMore(!more)}>
+          {more ? 'Show fewer projects' : 'Show ' + remaining + ' more project' + (remaining === 1 ? '' : 's')}
+          <ChevronDown style={{ rotate: more ? '180deg' : '0deg' }} />
+        </button>
+      )}
     </section>
   )
 }

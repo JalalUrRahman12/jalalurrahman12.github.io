@@ -210,7 +210,7 @@ for (const project of projects) {
   project.tags = project.stack.split(', ')
   project.used = [...project.tags, ...(project.skills?.split(', ') || [])]
   project.links = rawLinks.split(/\r?\n/).flatMap((line) => {
-    const match = line.match(/^([a-z]+)\.(github|demo)=(https:\/\/\S+)\s*$/)
+    const match = line.match(/^([a-z][a-z0-9_-]*)\.(github|demo)=(https:\/\/\S+)\s*$/)
     if (!match || match[1] !== project.id || !URL.canParse(match[3])) return []
     return [[match[2] === 'github' ? 'GitHub' : 'Live demo', match[3]]]
   })

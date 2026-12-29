@@ -21,7 +21,7 @@ Use Node 22.16 or newer. In PowerShell run `npm.cmd ci` and then `npm.cmd run de
 
 Push commits to **main** from the project root. GitHub Actions installs the locked dependencies, runs the tests, builds the site and checks its public media. Only a successful build proceeds to GitHub Pages. If a check fails, the previous release stays live. You can also start the workflow from the Actions tab on main.
 
-For a new project, edit the projects array in `src/data.js`. Keep the first four featured projects in order to preserve the showreel. Add verified links to `assets/links.txt` using the same project ID. Review changes before committing. For example, after editing those two files, run these commands in PowerShell.
+For a new project, edit the projects array in `src/data.js`. Include a unique lowercase ID, title, area, year, description and comma-separated stack. New entries get a default code icon. Keep the first four featured projects in order to preserve the showreel. Add verified links to `assets/links.txt` using the same project ID. Review changes before committing. For example, after editing those two files, run these commands in PowerShell.
 
 ```powershell
 git status --short
