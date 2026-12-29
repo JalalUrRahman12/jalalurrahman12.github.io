@@ -34,7 +34,7 @@ import {
   Users,
   Dice5,
 } from 'lucide-react'
-import { Reel, Showcase } from './Showcase'
+import { ProjectLinks, Reel, Showcase } from './Showcase'
 import { person, nav, projects, papers, researchStatus, stages, skills } from './data'
 const Labs = lazy(() => import('./Labs'))
 const icons = new Map([
@@ -399,10 +399,10 @@ function CopyEmail() {
     </button>
   )
 }
-function Resume() {
+export function Resume() {
   return __HAS_RESUME__ ? (
-    <a className="button" href="./resume.pdf" download="Jalal-Ur-Rahman-Resume.pdf">
-      <Download /> Download résumé
+    <a className="button resume-download" href="./resume.pdf" download="Jalal-Ur-Rahman-Resume.pdf">
+      <Download aria-hidden="true" /> Download resume
     </a>
   ) : (
     <button className="button print" onClick={() => window.print()}>
@@ -497,6 +497,11 @@ function Project({ id }) {
       </div>
       <h2>{p.title}</h2>
       <p className="body-large">{p.description}</p>
+      {p.links.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-x-6">
+          <ProjectLinks project={p} />
+        </div>
+      )}
       {p.details?.map(([title, desc]) => (
         <div key={title}>
           <h3>{title}</h3>
@@ -511,12 +516,6 @@ function Project({ id }) {
           </span>
         ))}
       </div>
-      {p.links.map(([label, url]) => (
-        <a className="text-action mr-6 mt-5" key={url} href={url}>
-          {label}
-          <ArrowUpRight />
-        </a>
-      ))}
     </div>
   )
 }

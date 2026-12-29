@@ -13,7 +13,7 @@ Use Node 22.16 or newer. In PowerShell run `npm.cmd ci` and then `npm.cmd run de
 - **Playground** in src/Labs.jsx is loaded with React.lazy when someone opens a demo. src/engine.js keeps the algorithms independent of React. The compiler splits source into tokens, builds an expression tree with operator precedence, walks children before their parents to emit bytecode and runs it on a stack. It never uses eval. The browser subset handles assignments, strings, arithmetic and print. The original Python project also supports branching. The scheduler moves unfinished work to the end of a queue and records snapshots. Tic Tac Toe checks the eight possible winning lines.
 - **Motion** uses Framer Motion for the name reveal, progress, section entrances, dialog changes and queue movement. Tailwind handles recurring layout utilities. CSS handles the portrait composition, orange disc, responsive spacing and print layout. The reduced motion setting skips reveals and smooth scrolling.
 - **Assets** are local. The hero is a studio-style AI edit of the supplied profile photo. The originals in assets stay out of the public build. The covers are animated illustrations of example workflows. The sample bug and simulator workloads are examples. No project screenshots or test metrics have been invented.
-- **Recruiter mode** uses the browser print dialog for a summary until assets/Jalal-Ur-Rahman-Resume.pdf exists at server startup or build time. When present, the Vite plugin includes that one PDF at resume.pdf. Inspect any PDF before publishing to keep private information off the site.
+- **Resume** uses the reviewed PDF in `assets/resume.pdf`. The hero, Recruiter mode and Contact download the same file as `Jalal-Ur-Rahman-Resume.pdf`. Replace the source PDF and commit it to update all three buttons.
 
 ## Publish updates
 
@@ -31,6 +31,6 @@ git commit -m "Add portfolio project"
 git push
 ```
 
-Stage any other changed source files or public media you intend to share as well. This is a public repository. Keep original photos, raw audio, the private brief, local QA output and credentials out of Git. All files in `public/` are copied into the site. The optional résumé in assets is ignored by default. Review it before deliberately adding a public copy.
+Stage any other changed source files or public media you intend to share as well. This is a public repository. Keep original photos, raw audio, the private brief, local QA output and credentials out of Git. All files in `public/` are copied into the site. Only the links file and the public résumé are tracked in `assets/`. Review any replacement PDF before committing it.
 
 Preview locally with `npm.cmd run dev`. Publishing requires no manual build or separate checkout. Check the Actions link above for progress or failed steps.

@@ -22,7 +22,7 @@ import {
 import { person, nav } from './data'
 import Ascii from './Ascii'
 import { ScanLine, Image } from 'lucide-react'
-import { Sections, Overlay, Socials } from './Sections'
+import { Sections, Overlay, Socials, Resume } from './Sections'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
 
@@ -269,6 +269,7 @@ function Hero({ open }) {
               </span>
               Play showreel
             </button>
+            {__HAS_RESUME__ && <Resume />}
           </motion.div>
         </motion.div>
         <motion.div className="hero-foot" {...enter(0.62)}>

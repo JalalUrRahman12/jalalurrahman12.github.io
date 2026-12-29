@@ -32,6 +32,7 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/share.png
+          cmp assets/resume.pdf dist/resume.pdf
           test -s dist/showreel-soundtrack.mp3
           test -s dist/jalal-580.webp
           test -s dist/jalal-1120.webp

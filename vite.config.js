@@ -4,7 +4,7 @@ import tailwind from '@tailwindcss/vite'
 import { existsSync, readFileSync } from 'node:fs'
 
 // Include only the explicitly supplied PDF. The rest of assets stays private.
-const resume = 'assets/Jalal-Ur-Rahman-Resume.pdf'
+const resume = 'assets/resume.pdf'
 const hasResume = existsSync(resume)
 export default defineConfig({
   base: './',

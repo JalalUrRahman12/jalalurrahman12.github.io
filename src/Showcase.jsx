@@ -17,6 +17,15 @@ const featured = projects.slice(0, 4)
 const ease = [0.2, 0.75, 0.15, 1]
 const digits = (n) => String(n).padStart(2, '0')
 
+export function ProjectLinks({ project }) {
+  return project.links.map(([label, url]) => (
+    <a key={url} className="text-action" href={url} target="_blank" rel="noopener noreferrer">
+      {label}
+      <ArrowUpRight aria-hidden="true" />
+    </a>
+  ))
+}
+
 export function Showcase({ open }) {
   const [index, set] = useState(0)
   const reduce = useReducedMotion()
@@ -74,10 +83,13 @@ export function Showcase({ open }) {
             {item.year}
           </small>
           <p className="body-large">{item.description}</p>
-          <button className="text-action" onClick={() => open(item.id)}>
-            {index === 0 ? 'Read case study' : index === 3 ? 'Try the compiler' : 'Explore project'}{' '}
-            <ArrowUpRight />
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button className="text-action" onClick={() => open(item.id)}>
+              {index === 0 ? 'Read case study' : index === 3 ? 'Try the compiler' : 'Explore project'}
+              <ArrowUpRight />
+            </button>
+            <ProjectLinks project={item} />
+          </div>
         </motion.div>
       </div>
       <div className="gallery-tabs">

@@ -23,6 +23,7 @@ Thumbs.db
 /.agents/
 /.aws/
 
-# Only the public links file is needed from this private media directory.
+# Only the reviewed links and public resume belong in version control.
 /assets/*
 !/assets/links.txt
+!/assets/resume.pdf

@@ -329,8 +329,20 @@ h1 b {
   text-wrap: balance;
 }
 .actions {
-  gap: clamp(24px, 2.5vw, 46px);
+  flex-wrap: wrap;
+  gap: 14px clamp(18px, 1.65vw, 32px);
   margin-top: 36px;
+}
+.actions > * {
+  white-space: nowrap;
+}
+.actions .resume-download {
+  padding-inline: 18px;
+  gap: 10px;
+}
+.resume-download:hover svg,
+.actions .resume-download:hover svg {
+  transform: translateY(2px);
 }
 .watch {
   gap: 13px;
@@ -747,6 +759,37 @@ h1 b {
   }
   .social {
     gap: 6px;
+  }
+}
+/* Let the download wrap before the actions reach the portrait. */
+@media (min-width: 1101px) {
+  .actions {
+    max-width: 38.5vw;
+    column-gap: 18px;
+  }
+  .actions .button {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  .actions .resume-download {
+    font-size: 14px;
+  }
+  .watch {
+    gap: 10px;
+  }
+}
+@media (max-width: 1360px) {
+  .actions {
+    row-gap: 12px;
+  }
+  .actions .resume-download {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .actions .resume-download {
+    height: 46px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,15 +1,15 @@
 # Add verified HTTPS links after the equals signs. Leave unknown links blank.
-webspector.github=
+webspector.github=https://github.com/JalalUrRahman12/Webspector-Fyp
 webspector.demo=
-devfolio.github=
+devfolio.github=https://github.com/JalalUrRahman12/DevFolio
 devfolio.demo=
-jarvis.github=
+jarvis.github=https://github.com/JalalUrRahman12/Jarvis
 jarvis.demo=
-compiler.github=
+compiler.github=https://github.com/JalalUrRahman12/Tiny-Virtual-Machine
 compiler.demo=
-harmonic.github=
+harmonic.github=https://github.com/JalalUrRahman12/HarmonicMatch---AI-Based-Song-Finder-via-Humming
 harmonic.demo=
-tourism.github=
+tourism.github=https://github.com/JalalUrRahman12/Tourism-Management-System
 tourism.demo=
 scheduler.github=
 scheduler.demo=
