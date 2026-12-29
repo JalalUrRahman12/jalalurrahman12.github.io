@@ -1,0 +1,10 @@
+PORTFOLIO_BRIEF.md
+TODO.md
+qa-output
+*.zip
+.github
+assets/desk.png
+**/*.log
+
+assets/*.png
+assets/desk*.webp

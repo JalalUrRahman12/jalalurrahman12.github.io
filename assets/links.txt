@@ -1,0 +1,19 @@
+# Add verified HTTPS links after the equals signs. Leave unknown links blank.
+webspector.github=
+webspector.demo=
+devfolio.github=
+devfolio.demo=
+jarvis.github=
+jarvis.demo=
+compiler.github=
+compiler.demo=
+harmonic.github=
+harmonic.demo=
+tourism.github=
+tourism.demo=
+scheduler.github=
+scheduler.demo=
+ttt.github=
+ttt.demo=
+snake.github=
+snake.demo=
